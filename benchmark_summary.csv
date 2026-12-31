@@ -1,0 +1,7 @@
+algorithm,min_support,num_itemsets,runtime_sec,peak_memory_mb
+Apriori,0.02,353,1.6962,2254.8996
+FP-Growth,0.02,353,8.5572,49.463
+Apriori,0.015,659,4.1952,6038.6027
+FP-Growth,0.015,659,15.1416,70.9041
+Apriori,0.01,1739,57.1509,17965.2769
+FP-Growth,0.01,1739,30.207,102.2331

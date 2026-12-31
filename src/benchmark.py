@@ -106,5 +106,5 @@ if __name__ == "__main__":
     rules = association_rules(last_itemsets, metric="confidence", min_threshold=0.2)
     rules = add_significance_tests(rules, n_tx)
     rules.to_csv("results/significant_rules.csv", index=False)
-    export_for_dashboard(rules, "dashboard/js/data.js")
+    export_for_dashboard(rules, "dashboard/data.js")
     print(f"\nExported {rules['significant_fdr_05'].sum()} FDR-significant rules.")

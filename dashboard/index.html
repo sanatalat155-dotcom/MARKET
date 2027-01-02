@@ -21,6 +21,42 @@
 <div class="section-title"><div><h2>Top product associations</h2><p>Strongest product relationships from recent transactions</p></div><a href="#rules" id="allRules">View all rules →</a></div>
 <section class="card table-card" id="rules"><div class="table-tools"><div class="search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" placeholder="Search products or categories…"></div><button class="filter-chip" id="confidenceFilter">Confidence: All ▾</button><span class="results" id="resultsCount">Showing 5 of 128 rules</span></div><table><thead><tr><th>Product pair</th><th>Support</th><th>Confidence</th><th>Lift</th><th>Opportunity</th><th>Action</th></tr></thead><tbody id="rulesBody"></tbody></table><div class="more-row" id="moreBtn">View all 128 association rules&nbsp; →</div></section>
 <section class="lower-grid"><article class="card category-panel"><div class="panel-head"><div><h2>Category performance</h2><p>Share of analyzed basket associations</p></div><a href="#" style="font-size:10px;color:var(--green);text-decoration:none;font-weight:700">Details →</a></div><div class="category-list"><div class="category-row"><span>Grocery</span><div class="category-bar"><i style="width:82%"></i></div><strong>32%</strong></div><div class="category-row"><span>Fresh & produce</span><div class="category-bar"><i style="width:63%;background:#93b47e"></i></div><strong>25%</strong></div><div class="category-row"><span>Bakery</span><div class="category-bar"><i style="width:48%;background:#d4b47a"></i></div><strong>19%</strong></div><div class="category-row"><span>Beverages</span><div class="category-bar"><i style="width:39%;background:#83aaa0"></i></div><strong>15%</strong></div><div class="category-row"><span>Household</span><div class="category-bar"><i style="width:24%;background:#b8c4bd"></i></div><strong>9%</strong></div></div></article><article class="card method-panel"><div class="panel-head"><div><h2>Analysis snapshot</h2><p>How this report was prepared</p></div><span class="insight-pill" style="background:#eff6f1;color:#34815d">UP TO DATE</span></div><div class="method-body"><span class="method-mark">MBA</span><div><b>Apriori association analysis</b><p>Patterns identified from anonymized point-of-sale transactions. Results are directional and should be validated with a small in-store test.</p><div class="method-stats"><span>DATA WINDOW<br><strong>Sep 13 – Oct 12</strong></span><span>LAST REFRESH<br><strong>Today, 8:42 AM</strong></span><span>MIN. SUPPORT<br><strong>2.0%</strong></span></div></div></div></article></section>
+  <section id="revenue-simulator" style="margin-top:2rem; padding:1.5rem; border:1px solid #d0d7de; border-radius:10px; background:#f8fafc;">
+  <h2>Bundle Revenue &amp; Profit Simulator</h2>
+  <p>Translate association rules into estimated incremental revenue (using <strong>20,610</strong> transactions).</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin:1rem 0;">
+    <label>Rule Support (e.g., 0.020)
+      <input id="sim-support" type="number" step="0.001" min="0.001" max="1" value="0.020" style="width:100%; padding:6px;">
+    </label>
+    <label>Rule Confidence (e.g., 0.45)
+      <input id="sim-confidence" type="number" step="0.01" min="0.01" max="1" value="0.45" style="width:100%; padding:6px;">
+    </label>
+    <label>Rule Lift (e.g., 2.5)
+      <input id="sim-lift" type="number" step="0.1" min="0.1" value="2.5" style="width:100%; padding:6px;">
+    </label>
+    <label>Avg. Consequent Item Price (₹)
+      <input id="sim-price" type="number" min="1" value="250" style="width:100%; padding:6px;">
+    </label>
+    <label>Bundle Discount (%)
+      <input id="sim-discount" type="number" min="0" max="80" value="10" style="width:100%; padding:6px;">
+    </label>
+    <label>Total Transactions
+      <input id="sim-txns" type="number" min="1" value="20610" style="width:100%; padding:6px;">
+    </label>
+  </div>
+
+  <button id="sim-calc-btn" type="button" style="padding:8px 16px; cursor:pointer; background:#0969da; color:#fff; border:none; border-radius:6px;">
+    Calculate Impact
+  </button>
+
+  <div id="sim-results" style="margin-top:1rem; padding:1rem; background:#fff; border:1px solid #d0d7de; border-radius:8px; display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:1rem;">
+    <div><strong>Baseline Bundles:</strong> <span id="out-baseline">—</span></div>
+    <div><strong>Effective Price/Unit:</strong> <span id="out-net-price">—</span></div>
+    <div><strong>Est. Gross Revenue:</strong> <span id="out-gross">—</span></div>
+    <div><strong>Incremental Lift Impact:</strong> <span id="out-incremental">—</span></div>
+  </div>
+</section>
 <footer class="footer"><span>© 2026 Basketwise · Market basket intelligence</span><span>Sample dashboard · Example data for project demonstration</span></footer></div></main></div><div class="toast" id="toast"></div>
 <script src="data.js" defer></script>
 <script src="app.js" defer></script></body></html>

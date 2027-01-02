@@ -36,3 +36,4 @@ Evaluated on **20,610 transactions** across **4,195 unique items**, producing **
 ### Key Takeaways
 - **Memory scalability:** FP-Growth reduced peak memory by **~98–99%** across all thresholds (102.2 MB vs. 17,965.3 MB at `min_support = 0.010`).
 - **Runtime crossover:** Apriori finished faster at sparser thresholds (`0.020` and `0.015`), whereas FP-Growth was **1.89× faster** at `0.010` (30.21s vs. 57.15s) as candidate generation scaled poorly.
+- - **Bundle Revenue & Profit Simulator:** Translates rule metrics (support, confidence, lift) across 20,610 transactions into estimated net price, gross bundle revenue, and incremental lift revenue in ₹.

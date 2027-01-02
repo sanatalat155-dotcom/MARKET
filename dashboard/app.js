@@ -27,3 +27,39 @@ content.innerHTML=`${badge}<div class="header"><div><h1>${c[0]}</h1><p>${c[1]}</
 if(name==='Association rules'){const s=document.getElementById('ruleSearch');s.oninput=()=>{document.querySelectorAll('#allRuleRows tr').forEach((tr,i)=>tr.style.display=rules[i].a.toLowerCase().includes(s.value.toLowerCase())||rules[i].b.toLowerCase().includes(s.value.toLowerCase())?'':'none')}}}
 function exportRules(){let csv='Product A,Product B,Support,Confidence,Lift,Monthly Opportunity\n'+rules.map(r=>`${r.a},${r.b},${r.support},${r.confidence},${r.lift},${r.opp}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='basketwise-example-association-rules.csv';a.click();URL.revokeObjectURL(a.href);toast('Example rules exported. Replace sample values with validated analysis results.')}
 document.getElementById('exportBtn').onclick=exportRules;document.getElementById('chartPeriod').onchange=e=>toast(`Chart updated to ${e.target.value.toLowerCase()}.`);document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(n=>n.classList.remove('active'));b.classList.add('active');document.querySelector('.crumb').innerHTML=`Workspace&nbsp; / &nbsp;<b>${b.dataset.nav}</b>`;openPage(b.dataset.nav);document.getElementById('sidebar').classList.remove('open')});render();
+// --- Bundle Revenue & Profit Simulator ---
+function runRevenueSimulator() {
+  const support = parseFloat(document.getElementById("sim-support").value) || 0;
+  const confidence = parseFloat(document.getElementById("sim-confidence").value) || 0;
+  const lift = parseFloat(document.getElementById("sim-lift").value) || 1;
+  const price = parseFloat(document.getElementById("sim-price").value) || 0;
+  const discount = parseFloat(document.getElementById("sim-discount").value) || 0;
+  const txns = parseFloat(document.getElementById("sim-txns").value) || 20610;
+
+  // 1. Estimated number of transactions matching this rule
+  const baselineBundles = Math.round(support * txns);
+
+  // 2. Net price after bundle discount
+  const netPrice = price * (1 - discount / 100);
+
+  // 3. Gross revenue from the consequent item in matched bundles
+  const grossRevenue = baselineBundles * netPrice;
+
+  // 4. Incremental lift revenue (above random co-occurrence baseline)
+  const expectedRandom = lift > 0 ? baselineBundles / lift : baselineBundles;
+  const incrementalUnits = Math.max(0, baselineBundles - expectedRandom);
+  const incrementalRevenue = incrementalUnits * netPrice * (confidence > 0 ? 1 : 0);
+
+  const fmtINR = (val) => "₹" + Math.round(val).toLocaleString("en-IN");
+
+  document.getElementById("out-baseline").textContent = baselineBundles.toLocaleString("en-IN");
+  document.getElementById("out-net-price").textContent = fmtINR(netPrice);
+  document.getElementById("out-gross").textContent = fmtINR(grossRevenue);
+  document.getElementById("out-incremental").textContent = fmtINR(incrementalRevenue);
+}
+
+const simBtn = document.getElementById("sim-calc-btn");
+if (simBtn) {
+  simBtn.addEventListener("click", runRevenueSimulator);
+  runRevenueSimulator(); // Populate initial values on page load
+}
